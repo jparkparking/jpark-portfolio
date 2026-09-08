@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacob Park Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c;
+  --cream:#f6f3ec;
+  --grey:#7e7e82;
+  --neon:#c6f24e;
+  --line:rgba(255,255,255,.14);
+  --line-d:rgba(11,11,12,.16);
+  --pad:28px;
+  --fs:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--fs);
+  background:var(--ink);color:#fff;
+  font-weight:500;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+body.light{background:var(--cream);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px var(--pad);background:var(--ink);
+}
+body.light nav{background:var(--cream)}
+nav a{
+  font-weight:800;font-size:14px;letter-spacing:-.01em;
+  text-transform:uppercase;opacity:.4;transition:opacity .18s,color .18s;
+}
+nav a:hover{opacity:1;color:var(--neon)}
+nav a.on{opacity:1}
+main{flex:1}
+
+.stack{
+  text-align:center;padding:60px var(--pad) 42px;
+  font-weight:800;letter-spacing:-.042em;line-height:1.02;
+  font-size:clamp(27px,5vw,50px);text-wrap:balance;
+}
+.stack a{display:block;color:var(--grey);transition:color .16s}
+.stack a:hover{color:var(--neon)}
+.stack a.on{color:#fff}
+body.light .stack a.on{color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.cell{position:relative;display:block;background:#000;overflow:hidden;border:0;padding:0;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
+.ph{aspect-ratio:16/10;overflow:hidden}
+.ph img{transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.cell:hover .ph img{transform:scale(1.035)}
+.empty{display:flex;align-items:center;justify-content:center;background:#141416}
+.empty span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.cap{
+  display:flex;align-items:center;gap:18px;
+  padding:9px 12px;font-size:12px;font-weight:500;
+  background:var(--ink);color:#fff;
+}
+.cap .n{color:var(--grey);min-width:18px;font-variant-numeric:tabular-nums}
+.cap .t{flex:1;min-width:0}
+.cap .g{color:var(--grey);font-size:11px;white-space:nowrap;transition:color .16s}
+.cell:hover .cap .g{color:var(--neon)}
+
+.head{padding:64px var(--pad) 38px}
+.head h1{font-size:clamp(42px,9.6vw,128px);font-weight:800;letter-spacing:-.048em;line-height:.92;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:7px 24px;margin-top:20px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--grey)}
+.headrow{display:grid;grid-template-columns:minmax(0,64ch) minmax(0,1fr);gap:44px;align-items:start;margin-top:28px}
+.copy{font-size:clamp(16px,1.45vw,18.5px);line-height:1.52;font-weight:400}
+.copy p+p{margin-top:14px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.roles span{border:1px solid var(--line);border-radius:100px;padding:7px 15px;font-size:12px}
+body.light .roles span{border-color:var(--line-d)}
+.rule{height:1px;background:var(--line);margin:0 var(--pad)}
+body.light .rule{background:var(--line-d)}
+.sect{padding:34px var(--pad) 13px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+
+/* --- info: thesis-led landing --- */
+.thesis{padding:70px var(--pad) 0;font-weight:800;letter-spacing:-.042em;line-height:1.1;
+  font-size:clamp(25px,4.4vw,56px)}
+.premise{max-width:62ch;padding:36px var(--pad) 0}
+.premise p{font-size:clamp(16px,1.5vw,19px);line-height:1.55;font-weight:400}
+.premise p+p{margin-top:13px}
+
+
+
+.info{display:grid;grid-template-columns:minmax(230px,340px) minmax(0,52ch) minmax(0,1fr);gap:48px;padding:22px var(--pad) 18px;align-items:start}
+.portrait{aspect-ratio:4/5;overflow:hidden;background:#111}
+.bio{font-size:clamp(15.5px,1.4vw,18px);line-height:1.5;font-weight:400;letter-spacing:-.012em;max-width:52ch}
+.bio p+p{margin-top:18px}
+.reach{font-size:14px;line-height:1.65;font-weight:400}
+.reach a{border-bottom:1px solid var(--line-d);transition:color .16s,border-color .16s}
+.reach a:hover{color:#5f7a17;border-color:#5f7a17}
+.reach .pl{color:#6c6c70}
+.big-list{padding:8px var(--pad) 26px}
+.big-list div{font-size:clamp(25px,4.4vw,56px);font-weight:800;letter-spacing:-.042em;line-height:1.1}
+.rows{padding:4px var(--pad) 36px}
+.row{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:15px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+body.light .row{border-color:var(--line-d)}
+.row .yr{color:#6c6c70;font-variant-numeric:tabular-nums}
+body:not(.light) .row .yr{color:var(--grey)}
+.row b{font-weight:700}
+.row .d{font-weight:400;color:#6c6c70;display:block;margin-top:3px;max-width:70ch}
+
+.contact{padding:66px var(--pad) 40px}
+.lede{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);margin-bottom:24px}
+.mega{display:block;font-size:clamp(29px,6.8vw,88px);font-weight:800;letter-spacing:-.048em;line-height:1.04;word-break:break-word}
+a.mega{transition:color .18s}
+a.mega:hover{color:var(--neon)}
+
+footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:19px var(--pad);font-weight:800;font-size:14px;
+  text-transform:uppercase;border-top:1px solid var(--line);margin-top:38px;
+}
+body.light footer{border-color:var(--line-d)}
+footer .mid{color:var(--grey);font-weight:500}
+
+#lb{position:fixed;inset:0;z-index:99;background:rgba(6,6,7,.97);display:none;align-items:center;justify-content:center;padding:44px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#lb .x{position:absolute;top:14px;right:22px;font-size:30px;line-height:1;font-weight:400;cursor:pointer;color:var(--grey);background:none;border:0;padding:6px}
+#lb .x:hover{color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:860px){
+  :root{--pad:18px}
+  .grid,.grid.three{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr;gap:28px}
+  .headrow{grid-template-columns:1fr;gap:22px}
+  .thesis{padding-top:52px}
+  .portrait{max-width:320px}
+  nav a{font-size:12.5px}
+  .row{grid-template-columns:1fr;gap:4px}
+}
+</style>
+
+</head>
+<body>
+<nav>
+  <a href="#/info" data-nav="info">Info</a>
+  <a href="#/projects" data-nav="projects">Projects</a>
+  <a href="#/contact" data-nav="contact">Contact</a>
+</nav>
+
+<main id="app"></main>
+
+<footer><span>Jacob</span><span class="mid">Creative Director &mdash; Detroit</span><span>Park</span></footer>
+
+<div id="lb"><button class="x" aria-label="Close">&times;</button><img alt=""></div>
+
+<script>
+const IMG = {"casa-01": "assets/casa-01.jpg", "casa-02": "assets/casa-02.jpg", "casa-03": "assets/casa-03.jpg", "casa-04": "assets/casa-04.jpg", "casa-05": "assets/casa-05.jpg", "casa-06": "assets/casa-06.jpg", "portrait": "assets/portrait.jpg", "rockridge-brochure": "assets/rockridge-brochure.jpg", "rockridge-floorplan": "assets/rockridge-floorplan.jpg", "rockridge-logo": "assets/rockridge-logo.jpg", "rockridge-siteplan": "assets/rockridge-siteplan.jpg", "texture-01": "assets/texture-01.jpg", "texture-02": "assets/texture-02.jpg", "texture-03": "assets/texture-03.jpg", "texture-04": "assets/texture-04.jpg", "texture-05": "assets/texture-05.jpg", "texture-06": "assets/texture-06.jpg"};
+
+const PROJECTS = {
+  texture: {
+    n:'01', title:'Texture', years:'2016 &mdash; 2026',
+    meta:['Detroit, MI','Founder & Creative Director','Music and installation platform'],
+    roles:['Founder','Creative Director','Music Programming','Graphic Design'],
+    cover:'texture-01',
+    body:[
+      "A series of happenings that started out of curiosity; exploring how do we make music experiences &hellip; not flat.",
+      "The answer, best as I can describe after ten years, is the absolute best sound system you can get your hands on, operated by the best technician you know (PLUS) meticulous and thoughtful programming arc across the night (PLUS) a space combined with lighting that offers the chance for suspension of reality (PLUS) non-fuckhead staff.",
+      "Along the way, co-hosted events in Montreal, Mexico city, Berlin, and Pittsburgh, and a collaboration in Detroit with Mutek Festival (Montreal).",
+      "After ten years, the prompt has evolved; How can we combine sound design, temporary spatial architecture, and light design recalibrate the body? How can a room become an instrument? How can creating conditions with no defined outcomes generate new ideas, deeper connections, and more fulfilling experiences?"
+    ],
+    shots:[
+      ['texture-01','Suspended mylar and dichroic install'],
+      ['texture-02','Green laser array, November 2023'],
+      ['texture-03','Mirror sphere under cold beam wash'],
+      ['texture-04','Radial laser tunnel, booth centered'],
+      ['texture-05','Booth in netting and stretch textile'],
+      ['texture-06','Daylight room &mdash; Ben UFO, 2023']
+    ]
+  },
+  'rock-ridge': {
+    n:'02', title:'Rock Ridge', years:'2018 &mdash; 2024',
+    meta:['Commerce Township, MI','Builder / Developer & Design Lead','with Energy Saver Homes'],
+    roles:['Development','Floorplan Design','Construction Management','Brand & Marketing'],
+    cover:'rockridge-siteplan',
+    body:[
+      "A 17-lot residential development in Oakland County, taken end to end &mdash; concept, rezoning, site improvements, and vertical construction &mdash; in partnership with Energy Saver Homes.",
+      "I designed every floorplan in the development, managed 30+ subcontractor firms through construction of each home, and owned material procurement and project invoicing. I also directed the full brand and marketing package: identity, site plan renderings, floorplan flyers, and sales brochures."
+    ],
+    shots:[
+      ['rockridge-siteplan','Marketing site plan rendering, October 2021'],
+      ['rockridge-floorplan','Floorplan flyer &mdash; The Brockway, 2,301 sq ft'],
+      ['rockridge-brochure','Sales brochure with Energy Saver Homes'],
+      ['rockridge-logo','Rock Ridge identity']
+    ]
+  },
+  'casa-portales': {
+    n:'03', title:'Casa Portales', years:'2023 &mdash; 2024',
+    meta:['Santa Elena/Puerto Escondido, Mexico','Creative Partner','with Michan Architecture &amp; Above the Fold'],
+    roles:['Concept Direction','Material Strategy','Lighting Strategy','Spatial Narrative'],
+    cover:'casa-01',
+    body:[
+      "Partner with Michan Architecture and Above the Fold agency on an oceanfront home in Santa Elena/Puerto Escondido, Mexico.",
+      "Concept direction and spatial narrative from project inception and site visits for deciding exact placement and orientation."
+    ],
+    shots:[
+      ['casa-01','Approach across the scrub'],
+      ['casa-05','Massing from the vegetation line'],
+      ['casa-04','Coastal elevation'],
+      ['casa-03','Sited above the water'],
+      ['casa-02','Framed opening onto the dunes'],
+      ['casa-06','Interior aperture and skylight']
+    ]
+  },
+  ford: {
+    n:'04', title:'Ford', years:'2015 &mdash; 2018',
+    meta:['Ford Motor Company','Future Model Strategy &mdash; Interior Quality Engineer','2021 F-150 program'],
+    roles:['Program Lead','Quality Engineering','Interior Systems','Pre-Production'],
+    cover:null,
+    body:[
+      "Future Model Strategy &mdash; Interior Quality Engineer at Ford Motor Company, program lead for interior quality on the 2021 F-150. Three years inside the pre-production process, working interior systems ahead of launch."
+    ],
+    shots:[]
+  }
+};
+
+const ORDER = ['texture','rock-ridge','casa-portales','ford'];
+
+function stack(active){
+  let h = '<div class="stack"><a href="#/projects" class="'+(active?'':'on')+'">All Work,</a>';
+  ORDER.forEach((k,i)=>{
+    h += '<a href="#/projects/'+k+'" class="'+(active===k?'on':'')+'">'+PROJECTS[k].title+(i<ORDER.length-1?',':'')+'</a>';
+  });
+  return h+'</div>';
+}
+
+function frame(img,alt){
+  return img
+    ? '<div class="ph"><img src="'+IMG[img]+'" alt="'+alt+'"></div>'
+    : '<div class="ph empty"><span>No imagery archived</span></div>';
+}
+
+function projectsIndex(){
+  let h = stack(null)+'<div class="grid">';
+  ORDER.forEach(k=>{
+    const p = PROJECTS[k];
+    h += '<a class="cell" href="#/projects/'+k+'">'+frame(p.cover,p.title)+
+      '<div class="cap"><span class="n">'+p.n+'</span><span class="t">'+p.title+'</span>'+
+      '<span class="g">'+p.years+' &#8599;</span></div></a>';
+  });
+  return h+'</div>';
+}
+
+function projectPage(key){
+  const p = PROJECTS[key];
+  if(!p) return projectsIndex();
+  let h = stack(key)+'<div class="head"><h1>'+p.title+'</h1><div class="meta"><span>'+p.years+'</span>'+
+    p.meta.map(m=>'<span>'+m+'</span>').join('')+'</div><div class="headrow"><div class="copy">'+
+    p.body.map(t=>'<p>'+t+'</p>').join('')+'</div><div class="roles">'+
+    p.roles.map(r=>'<span>'+r+'</span>').join('')+'</div></div></div>';
+  if(p.shots.length){
+    h += '<div class="sect">Selected imagery</div><div class="rule"></div><div class="grid'+
+      (p.shots.length>4?' three':'')+'" style="margin-top:2px">';
+    p.shots.forEach((s,i)=>{
+      h += '<button class="cell" data-full="'+s[0]+'">'+frame(s[0],s[1])+
+        '<div class="cap"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+s[1]+
+        '</span><span class="g">Enlarge &#8599;</span></div></button>';
+    });
+    h += '</div>';
+  }
+  return h;
+}
+
+
+
+function infoPage(){
+  return '<div class="thesis">Transformationalist</div>'+
+
+  '<div class="premise">'+
+  '<p>I work with raw spaces. The practice of listening to what they want to say and working with them to bring them to life. Two halves that only work together: the vision to see what a room can be before it looks like anything, and the technical fluency to navigate a long, nuanced process without losing the idea somewhere in it.</p>'+
+  '<p>Ten years of doing this in Detroit &mdash; installations, venues, and a residential development &mdash; on both sides of the line, as the person holding the concept and the person managing the trades, the budget, and the build.</p>'+
+  '</div>'+
+
+  '<div class="sect">Who</div>'+
+  '<div class="info"><div class="portrait"><img src="'+IMG['portrait']+'" alt="Jacob Park"></div><div>'+
+  '<div class="bio"><p>Founded and directing Texture, a Detroit platform built where physical space, sound, and audience experience meet. Took concepts from first sketch through fabrication and install &mdash; environments, installations, identity, and the production machinery behind them.</p>'+
+  '<p>Engineer by training: a B.S. in materials science, three years inside Ford&rsquo;s pre-production process, and a parallel practice in architecture, furniture, and light design. The technical half is not a footnote to the creative half; it is the reason the creative half survives contact with a building.</p></div>'+
+  '</div><div class="reach"><span class="pl">Detroit, MI</span><br>'+
+  '<a href="mailto:jpark.parking@gmail.com">jpark.parking@gmail.com</a></div></div>'+
+
+  '<div class="sect">Capabilities</div><div class="big-list">'+
+  ['Creative Direction','Cultural Curation &amp; Spatial Design','Temporary Architecture','Real Estate Development','Residential Construction','Adaptive Reuse','Brand Identity &amp; Art Direction','Storytelling &amp; Concept Development','Production Management','Fabrication Oversight']
+    .map(c=>'<div>'+c+'</div>').join('')+'</div>'+
+
+  '<div class="sect">Experience</div><div class="rows">'+
+  '<div class="row"><span class="yr">2016 &ndash; 2026</span><span><b>Founder &amp; Creative Director</b> &middot; Texture &middot; Detroit, MI<span class="d">Built and led a music and installation platform across a full ten-year run. Programmed Ben UFO, Objekt, Lena Willikens, Danny Daze, JLIN, BATU and Aurora Halal, including several Detroit debuts. Produced annual Movement programming and a Detroit edition with MUTEK; founded Texture Records, art-directing three vinyl LP releases plus packaging and merchandise.</span></span></div>'+
+  '<div class="row"><span class="yr">2018 &ndash; 2024</span><span><b>Builder / Developer &amp; Design Lead</b> &middot; Rock Ridge &middot; Oakland County, MI<span class="d">Led a 17-lot residential development end to end with Energy Saver Homes. Designed every floorplan, managed 30+ subcontractor firms, owned procurement and invoicing, and directed the full brand and marketing package.</span></span></div>'+
+  '<div class="row"><span class="yr">2015 &ndash; 2018</span><span><b>Future Model Strategy &mdash; Interior Quality Engineer</b> &middot; Ford Motor Company<span class="d">Program lead for interior quality on the 2021 F-150.</span></span></div>'+
+  '<div class="row"><span class="yr">2017</span><span><b>Red Bull Frontiers</b><span class="d">Selected participant &mdash; invitational think tank on music, culture, and nightlife. Other participants included Lamar Taylor, Tim Mcgurr (13th Witness), Dave Archambault (leader of the Standing Rock Sioux Tribe during the Dakota Access Pipeline water crisis), and many more.</span></span></div>'+
+  '<div class="row"><span class="yr">2015</span><span><b>B.S. Materials Science &amp; Engineering</b> &middot; Michigan Technological University</span></div>'+
+  '</div>'+
+
+  '<div class="sect">Tools</div><div class="rows"><div class="row"><span class="yr">Software</span><span>Adobe Creative Suite &middot; Figma &middot; Slack</span></div></div>';
+}
+
+function contactPage(){
+  return '<div class="contact"><div class="lede">Available for creative direction, spatial design, and installation work</div>'+
+  '<a class="mega" href="mailto:jpark.parking@gmail.com">jpark.parking<br>@gmail.com</a>'+
+  '<div class="mega" style="margin-top:22px;color:var(--grey)">Detroit, MI</div></div>';
+}
+
+function render(){
+  const parts = (location.hash||'#/info').replace(/^#\/?/,'').split('/').filter(Boolean);
+  const tab = parts[0]||'info';
+  const app = document.getElementById('app');
+  document.body.classList.toggle('light', tab==='info');
+  if(tab==='projects')     app.innerHTML = parts[1] ? projectPage(parts[1]) : projectsIndex();
+  else if(tab==='contact') app.innerHTML = contactPage();
+  else                     app.innerHTML = infoPage();
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===tab));
+  window.scrollTo(0,0);
+}
+
+const lb = document.getElementById('lb');
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-full]');
+  if(t){ lb.querySelector('img').src = IMG[t.dataset.full]; lb.classList.add('on'); return; }
+  if(e.target===lb || e.target.classList.contains('x')) lb.classList.remove('on');
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.classList.remove('on'); });
+window.addEventListener('hashchange', render);
+render();
+</script>
+
+</body>
+</html>
