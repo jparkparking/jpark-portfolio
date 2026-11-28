@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jacob Park — transformationalist. Creative direction, spatial design and installation, Detroit.">
+<link rel="canonical" href="https://www.jacob-park.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.jacob-park.com/">
+<meta property="og:title" content="Jacob Park">
+<meta property="og:description" content="Transformationalist. Creative direction, spatial design and installation, Detroit.">
+<meta property="og:image" content="https://www.jacob-park.com/assets/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title>Jacob Park Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +65,10 @@ body.light .stack a.on{color:var(--ink)}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.sq .ph{aspect-ratio:1/1}
+.sq .cap .n{min-width:58px}
+.sq .cap .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell{position:relative;display:block;background:#000;overflow:hidden;border:0;padding:0;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
 .ph{aspect-ratio:16/10;overflow:hidden}
 .ph img{transition:transform .5s cubic-bezier(.2,.7,.3,1)}
@@ -87,15 +99,17 @@ body.light .rule{background:var(--line-d)}
 .sect{padding:34px var(--pad) 13px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
 
 /* --- info: thesis-led landing --- */
-.thesis{padding:70px var(--pad) 0;font-weight:800;letter-spacing:-.042em;line-height:1.1;
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);
+  gap:52px;padding:62px var(--pad) 0;align-items:start}
+.thesis{font-weight:800;letter-spacing:-.042em;line-height:1.1;
   font-size:clamp(25px,4.4vw,56px)}
-.premise{max-width:62ch;padding:36px var(--pad) 0}
+.premise{max-width:62ch;padding:30px 0 0}
 .premise p{font-size:clamp(16px,1.5vw,19px);line-height:1.55;font-weight:400}
 .premise p+p{margin-top:13px}
 
 
 
-.info{display:grid;grid-template-columns:minmax(230px,340px) minmax(0,52ch) minmax(0,1fr);gap:48px;padding:22px var(--pad) 18px;align-items:start}
+.info{display:grid;grid-template-columns:minmax(0,52ch) minmax(0,1fr);gap:48px;padding:4px var(--pad) 18px;align-items:start}
 .portrait{aspect-ratio:4/5;overflow:hidden;background:#111}
 .bio{font-size:clamp(15.5px,1.4vw,18px);line-height:1.5;font-weight:400;letter-spacing:-.012em;max-width:52ch}
 .bio p+p{margin-top:18px}
@@ -137,9 +151,14 @@ footer .mid{color:var(--grey);font-weight:500}
 @media (max-width:860px){
   :root{--pad:18px}
   .grid,.grid.three{grid-template-columns:1fr}
+  .grid.four{grid-template-columns:repeat(2,1fr)}
+  .sq .cap{flex-wrap:wrap;gap:2px 0;padding:8px 10px 10px}
+  .sq .cap .g{display:none}
+  .sq .cap .t{flex-basis:100%;white-space:normal;line-height:1.35}
   .info{grid-template-columns:1fr;gap:28px}
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:46px}
+  .portrait{max-width:300px}
   .headrow{grid-template-columns:1fr;gap:22px}
-  .thesis{padding-top:52px}
   .portrait{max-width:320px}
   nav a{font-size:12.5px}
   .row{grid-template-columns:1fr;gap:4px}
@@ -161,7 +180,7 @@ footer .mid{color:var(--grey);font-weight:500}
 <div id="lb"><button class="x" aria-label="Close">&times;</button><img alt=""></div>
 
 <script>
-const IMG = {"casa-01": "assets/casa-01.jpg", "casa-02": "assets/casa-02.jpg", "casa-03": "assets/casa-03.jpg", "casa-04": "assets/casa-04.jpg", "casa-05": "assets/casa-05.jpg", "casa-06": "assets/casa-06.jpg", "portrait": "assets/portrait.jpg", "rockridge-brochure": "assets/rockridge-brochure.jpg", "rockridge-floorplan": "assets/rockridge-floorplan.jpg", "rockridge-logo": "assets/rockridge-logo.jpg", "rockridge-siteplan": "assets/rockridge-siteplan.jpg", "texture-01": "assets/texture-01.jpg", "texture-02": "assets/texture-02.jpg", "texture-03": "assets/texture-03.jpg", "texture-04": "assets/texture-04.jpg", "texture-05": "assets/texture-05.jpg", "texture-06": "assets/texture-06.jpg"};
+const IMG = {"casa-01": "assets/casa-01.jpg", "casa-02": "assets/casa-02.jpg", "casa-03": "assets/casa-03.jpg", "casa-04": "assets/casa-04.jpg", "casa-05": "assets/casa-05.jpg", "casa-06": "assets/casa-06.jpg", "fly-01": "assets/fly-01.jpg", "fly-02": "assets/fly-02.jpg", "fly-03": "assets/fly-03.jpg", "fly-04": "assets/fly-04.jpg", "fly-05": "assets/fly-05.jpg", "fly-06": "assets/fly-06.jpg", "fly-07": "assets/fly-07.jpg", "fly-08": "assets/fly-08.jpg", "fly-09": "assets/fly-09.jpg", "fly-10": "assets/fly-10.jpg", "fly-11": "assets/fly-11.jpg", "fly-12": "assets/fly-12.jpg", "fly-13": "assets/fly-13.jpg", "fly-14": "assets/fly-14.jpg", "fly-15": "assets/fly-15.jpg", "fly-16": "assets/fly-16.jpg", "fly-17": "assets/fly-17.jpg", "fly-18": "assets/fly-18.jpg", "fly-19": "assets/fly-19.jpg", "portrait": "assets/portrait.jpg", "rockridge-brochure": "assets/rockridge-brochure.jpg", "rockridge-floorplan": "assets/rockridge-floorplan.jpg", "rockridge-logo": "assets/rockridge-logo.jpg", "rockridge-siteplan": "assets/rockridge-siteplan.jpg", "texture-01": "assets/texture-01.jpg", "texture-02": "assets/texture-02.jpg", "texture-03": "assets/texture-03.jpg", "texture-04": "assets/texture-04.jpg", "texture-05": "assets/texture-05.jpg", "texture-06": "assets/texture-06.jpg"};
 
 const PROJECTS = {
   texture: {
@@ -182,6 +201,27 @@ const PROJECTS = {
       ['texture-04','Radial laser tunnel, booth centered'],
       ['texture-05','Booth in netting and stretch textile'],
       ['texture-06','Daylight room &mdash; Ben UFO, 2023']
+    ],
+    flyers:[
+      ['fly-01','07.31.21','Ben UFO &mdash; City Club'],
+      ['fly-02','08.20.21','Five Years of Texture &mdash; Marble Bar'],
+      ['fly-03','02.25.22','Aurora Halal, 5hr set'],
+      ['fly-04','03.25.22','Ben UFO &amp; Pearson Sound'],
+      ['fly-05','05.28.22','Movement &mdash; Marble Bar'],
+      ['fly-06','09.03.22','Giant Swan, live'],
+      ['fly-07','11.19.22','Texture + EXT 001 &mdash; Detroit &times; CDMX'],
+      ['fly-08','01.14.23','Sepehr &amp; Data Plan'],
+      ['fly-09','02.24.23','24 Texture'],
+      ['fly-10','03.03.23','Marble Bar &times; Texture Weekender'],
+      ['fly-11','04.14.23','Patrick Russell &amp; Darwin'],
+      ['fly-12','05.27.23','Movement &mdash; Marble Bar'],
+      ['fly-13','07.22.23','Interstellar Fvnk &amp; Tammy Lakkis'],
+      ['fly-14','09.23.23','Lena Willikens &times; Vladimir Ivkovic'],
+      ['fly-15','11.18.23','Jonny From Space &amp; Yumi'],
+      ['fly-16','12.16.23','Hot Mass &mdash; Pittsburgh'],
+      ['fly-17','03.30.24','Laksa &amp; Succubass'],
+      ['fly-18','05.25.24','Movement &mdash; Lincoln Factory'],
+      ['fly-19','05.23.26','10 Years &mdash; Marble Bar']
     ]
   },
   'rock-ridge': {
@@ -274,25 +314,36 @@ function projectPage(key){
     });
     h += '</div>';
   }
+  if(p.flyers && p.flyers.length){
+    h += '<div class="sect">Past events &middot; '+p.flyers.length+' flyers, 2021&ndash;2026</div>'+
+      '<div class="rule"></div><div class="grid four sq" style="margin-top:2px">';
+    p.flyers.slice().reverse().forEach(f=>{
+      h += '<button class="cell" data-full="'+f[0]+'">'+frame(f[0],f[2])+
+        '<div class="cap"><span class="n">'+f[1]+'</span><span class="t">'+f[2]+
+        '</span><span class="g">&#8599;</span></div></button>';
+    });
+    h += '</div>';
+  }
   return h;
 }
 
 
 
 function infoPage(){
-  return '<div class="thesis">Transformationalist</div>'+
+  return '<div class="hero"><div>'+
+  '<div class="thesis">Transformationalist</div>'+
 
   '<div class="premise">'+
   '<p>I work with raw spaces. The practice of listening to what they want to say and working with them to bring them to life. Two halves that only work together: the vision to see what a room can be before it looks like anything, and the technical fluency to navigate a long, nuanced process without losing the idea somewhere in it.</p>'+
   '<p>Ten years of doing this in Detroit &mdash; installations, venues, and a residential development &mdash; on both sides of the line, as the person holding the concept and the person managing the trades, the budget, and the build.</p>'+
-  '</div>'+
+  '</div></div>'+
+  '<div class="portrait"><img src="'+IMG['portrait']+'" alt="Jacob Park"></div></div>'+
 
   '<div class="sect">Who</div>'+
-  '<div class="info"><div class="portrait"><img src="'+IMG['portrait']+'" alt="Jacob Park"></div><div>'+
+  '<div class="info"><div>'+
   '<div class="bio"><p>Founded and directing Texture, a Detroit platform built where physical space, sound, and audience experience meet. Took concepts from first sketch through fabrication and install &mdash; environments, installations, identity, and the production machinery behind them.</p>'+
   '<p>Engineer by training: a B.S. in materials science, three years inside Ford&rsquo;s pre-production process, and a parallel practice in architecture, furniture, and light design. The technical half is not a footnote to the creative half; it is the reason the creative half survives contact with a building.</p></div>'+
-  '</div><div class="reach"><span class="pl">Detroit, MI</span><br>'+
-  '<a href="mailto:jpark.parking@gmail.com">jpark.parking@gmail.com</a></div></div>'+
+  '</div><div class="reach"><span class="pl">Detroit, MI</span></div></div>'+
 
   '<div class="sect">Capabilities</div><div class="big-list">'+
   ['Creative Direction','Cultural Curation &amp; Spatial Design','Temporary Architecture','Real Estate Development','Residential Construction','Adaptive Reuse','Brand Identity &amp; Art Direction','Storytelling &amp; Concept Development','Production Management','Fabrication Oversight']
@@ -311,8 +362,7 @@ function infoPage(){
 
 function contactPage(){
   return '<div class="contact"><div class="lede">Available for creative direction, spatial design, and installation work</div>'+
-  '<a class="mega" href="mailto:jpark.parking@gmail.com">jpark.parking<br>@gmail.com</a>'+
-  '<div class="mega" style="margin-top:22px;color:var(--grey)">Detroit, MI</div></div>';
+  '<div class="mega">Detroit, MI</div></div>';
 }
 
 function render(){
@@ -337,6 +387,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.classList.remo
 window.addEventListener('hashchange', render);
 render();
 </script>
+
 
 </body>
 </html>
