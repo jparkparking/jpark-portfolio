@@ -140,6 +140,8 @@ body:not(.light) .row .yr{color:var(--grey)}
 .pimgs .wide{grid-column:1/-1}
 .pimgs.one img{width:auto;max-width:100%;max-height:86vh}
 .pvid{margin-bottom:16px;background:#000}
+.pembed{margin-bottom:16px;background:#000}
+.pembed iframe{display:block;width:100%;border:0}
 .pvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .pimgs button{border:0;padding:0;background:none;cursor:pointer;display:block}
 .pimgs img{height:auto;object-fit:contain}
@@ -385,9 +387,12 @@ function infoPage(){
 
 // Brain Dump posts, newest first. Each post:
 // {date:'MM.DD.YY', title:'optional', tags:['music','drawing'], body:['paragraph', ...],
-//  video:{src:'assets/name.mp4', poster:'image-key'},
+//  video:{src:'assets/name.mp4', poster:'image-key'}, embed:{src:'https://w.soundcloud.com/player/?...', height:300, title:'...'},
 //  img:['blog-name', ...] (keys of images in assets/), link:{url:'https://...', label:'Listen'}}
 const BRAIN_DUMP = [
+  {date:'11.29.26', title:'Sounds on Repeat 01: Phuong Dan and Heiko Jahnke (2010)', tags:['music','mix'],
+   embed:{src:'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/779078059&color=%23c6f24e&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true', height:300, title:'Phuong Dan & Heiko Jahnke @ Beta Lounge 2010'},
+   link:{url:'https://soundcloud.com/phuong-dan/phuong-dan-heiko-jahnke-beta-lounge-2010', label:'Listen on SoundCloud'}},
   {date:'11.29.26', title:'26.09.25 TXTR Flyer design', tags:['flyer','design'],
    img:['blog-flyer-260925']},
   {date:'11.29.26', title:'one of my favorite iterations of our living room', tags:['interiors'],
@@ -411,6 +416,9 @@ function brainDumpPage(){
     if(p.video){
       h += '<div class="pvid"><video controls playsinline preload="metadata" poster="'+IMG[p.video.poster]+
         '" src="'+p.video.src+'"></video></div>';
+    }
+    if(p.embed){
+      h += '<div class="pembed"><iframe src="'+p.embed.src+'" height="'+(p.embed.height||166)+'" title="'+(p.embed.title||p.title||'')+'" loading="lazy" allow="autoplay; encrypted-media" frameborder="no" scrolling="no"></iframe></div>';
     }
     if(p.img&&p.img.length){
       const odd = p.img.length>1 && p.img.length%2===1;
