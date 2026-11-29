@@ -130,7 +130,7 @@ body:not(.light) .row .yr{color:var(--grey)}
 .contact{padding:66px var(--pad) 40px}
 .dump{padding:66px var(--pad) 30px}
 .dump h1{font-size:clamp(25px,4.4vw,56px);font-weight:800;letter-spacing:-.042em;line-height:1.1}
-.dump .intro{max-width:62ch;margin:16px 0 36px;font-size:clamp(16px,1.5vw,19px);line-height:1.5;font-weight:400;color:#c9c9cc}
+.dump .intro{max-width:62ch;overflow-wrap:anywhere;margin:16px 0 36px;font-size:clamp(16px,1.5vw,19px);line-height:1.5;font-weight:400;color:#c9c9cc}
 .post{display:grid;grid-template-columns:104px minmax(0,760px);gap:18px;padding:22px 0 30px;border-top:1px solid var(--line)}
 .pmeta{display:flex;flex-direction:column;gap:6px;padding-top:4px;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
 .pmeta .tags{font-size:11px;text-transform:uppercase;letter-spacing:.05em;line-height:1.5}
@@ -138,6 +138,7 @@ body:not(.light) .row .yr{color:var(--grey)}
 .pimgs{display:grid;gap:2px;margin-bottom:16px;align-items:start}
 .pimgs.two{grid-template-columns:1fr 1fr}
 .pimgs .wide{grid-column:1/-1}
+.pimgs.one img{width:auto;max-width:100%;max-height:86vh}
 .pvid{margin-bottom:16px;background:#000}
 .pvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .pimgs button{border:0;padding:0;background:none;cursor:pointer;display:block}
@@ -202,7 +203,7 @@ footer .mid{color:var(--grey);font-weight:500}
 <div id="lb"><button class="x" aria-label="Close">&times;</button><img alt=""></div>
 
 <script>
-const IMG = {"blog-dd-b2b-poster": "assets/blog-dd-b2b-poster.jpg", "blog-tr-01": "assets/blog-tr-01.jpg", "blog-tr-02": "assets/blog-tr-02.jpg", "blog-tr-03": "assets/blog-tr-03.jpg", "blog-tr-04": "assets/blog-tr-04.jpg", "blog-tr-05": "assets/blog-tr-05.jpg", "blog-tr-06": "assets/blog-tr-06.jpg", "blog-tr-07": "assets/blog-tr-07.jpg", "blog-tr-08": "assets/blog-tr-08.jpg", "blog-tr-09": "assets/blog-tr-09.jpg", "blog-tr-10": "assets/blog-tr-10.jpg", "blog-tr-11": "assets/blog-tr-11.jpg", "casa-01": "assets/casa-01.jpg", "casa-02": "assets/casa-02.jpg", "casa-03": "assets/casa-03.jpg", "casa-04": "assets/casa-04.jpg", "casa-05": "assets/casa-05.jpg", "casa-06": "assets/casa-06.jpg", "fly-01": "assets/fly-01.jpg", "fly-02": "assets/fly-02.jpg", "fly-03": "assets/fly-03.jpg", "fly-04": "assets/fly-04.jpg", "fly-05": "assets/fly-05.jpg", "fly-06": "assets/fly-06.jpg", "fly-07": "assets/fly-07.jpg", "fly-08": "assets/fly-08.jpg", "fly-09": "assets/fly-09.jpg", "fly-10": "assets/fly-10.jpg", "fly-11": "assets/fly-11.jpg", "fly-12": "assets/fly-12.jpg", "fly-13": "assets/fly-13.jpg", "fly-14": "assets/fly-14.jpg", "fly-15": "assets/fly-15.jpg", "fly-16": "assets/fly-16.jpg", "fly-17": "assets/fly-17.jpg", "fly-18": "assets/fly-18.jpg", "fly-19": "assets/fly-19.jpg", "portrait": "assets/portrait.jpg", "rockridge-brochure": "assets/rockridge-brochure.jpg", "rockridge-floorplan": "assets/rockridge-floorplan.jpg", "rockridge-logo": "assets/rockridge-logo.jpg", "rockridge-siteplan": "assets/rockridge-siteplan.jpg", "texture-01": "assets/texture-01.jpg", "texture-02": "assets/texture-02.jpg", "texture-03": "assets/texture-03.jpg", "texture-04": "assets/texture-04.jpg", "texture-05": "assets/texture-05.jpg", "texture-06": "assets/texture-06.jpg"};
+const IMG = {"blog-dd-b2b-poster": "assets/blog-dd-b2b-poster.jpg", "blog-lr-01": "assets/blog-lr-01.jpg", "blog-tr-01": "assets/blog-tr-01.jpg", "blog-tr-02": "assets/blog-tr-02.jpg", "blog-tr-03": "assets/blog-tr-03.jpg", "blog-tr-04": "assets/blog-tr-04.jpg", "blog-tr-05": "assets/blog-tr-05.jpg", "blog-tr-06": "assets/blog-tr-06.jpg", "blog-tr-07": "assets/blog-tr-07.jpg", "blog-tr-08": "assets/blog-tr-08.jpg", "blog-tr-09": "assets/blog-tr-09.jpg", "blog-tr-10": "assets/blog-tr-10.jpg", "blog-tr-11": "assets/blog-tr-11.jpg", "casa-01": "assets/casa-01.jpg", "casa-02": "assets/casa-02.jpg", "casa-03": "assets/casa-03.jpg", "casa-04": "assets/casa-04.jpg", "casa-05": "assets/casa-05.jpg", "casa-06": "assets/casa-06.jpg", "fly-01": "assets/fly-01.jpg", "fly-02": "assets/fly-02.jpg", "fly-03": "assets/fly-03.jpg", "fly-04": "assets/fly-04.jpg", "fly-05": "assets/fly-05.jpg", "fly-06": "assets/fly-06.jpg", "fly-07": "assets/fly-07.jpg", "fly-08": "assets/fly-08.jpg", "fly-09": "assets/fly-09.jpg", "fly-10": "assets/fly-10.jpg", "fly-11": "assets/fly-11.jpg", "fly-12": "assets/fly-12.jpg", "fly-13": "assets/fly-13.jpg", "fly-14": "assets/fly-14.jpg", "fly-15": "assets/fly-15.jpg", "fly-16": "assets/fly-16.jpg", "fly-17": "assets/fly-17.jpg", "fly-18": "assets/fly-18.jpg", "fly-19": "assets/fly-19.jpg", "portrait": "assets/portrait.jpg", "rockridge-brochure": "assets/rockridge-brochure.jpg", "rockridge-floorplan": "assets/rockridge-floorplan.jpg", "rockridge-logo": "assets/rockridge-logo.jpg", "rockridge-siteplan": "assets/rockridge-siteplan.jpg", "texture-01": "assets/texture-01.jpg", "texture-02": "assets/texture-02.jpg", "texture-03": "assets/texture-03.jpg", "texture-04": "assets/texture-04.jpg", "texture-05": "assets/texture-05.jpg", "texture-06": "assets/texture-06.jpg"};
 
 const PROJECTS = {
   texture: {
@@ -387,6 +388,8 @@ function infoPage(){
 //  video:{src:'assets/name.mp4', poster:'image-key'},
 //  img:['blog-name', ...] (keys of images in assets/), link:{url:'https://...', label:'Listen'}}
 const BRAIN_DUMP = [
+  {date:'11.29.26', title:'one of my favorite iterations of our living room', tags:['interiors'],
+   img:['blog-lr-01']},
   {date:'11.28.26', title:'b2b with danny daze at lincoln factory 04/2026', tags:['music'],
    video:{src:'assets/blog-dd-b2b.mp4', poster:'blog-dd-b2b-poster'}},
   {date:'11.28.26', title:'Total Recall Set Design', tags:['set design','film'],
@@ -397,7 +400,7 @@ const BRAIN_DUMP = [
 
 function brainDumpPage(){
   let h = '<div class="dump"><h1>Brain Dump</h1>'+
-    '<div class="intro">welcome to j.park&rsquo;s mental dumpster; a catch all for seemingly unrelated-but-related art/design/inspiration/drawings/photos/music/ideas...</div>';
+    '<div class="intro">welcome to j.park&rsquo;s mental dumpster; a catch all for seemingly unrelated-but-related art/<wbr>design/<wbr>inspiration/<wbr>drawings/<wbr>photos/<wbr>music/<wbr>ideas...</div>';
   if(!BRAIN_DUMP.length) return h+'<div class="none">Nothing here yet.</div></div>';
   BRAIN_DUMP.forEach(p=>{
     h += '<article class="post"><div class="pmeta"><span>'+p.date+'</span>'+
@@ -409,7 +412,7 @@ function brainDumpPage(){
     }
     if(p.img&&p.img.length){
       const odd = p.img.length>1 && p.img.length%2===1;
-      h += '<div class="pimgs'+(p.img.length>1?' two':'')+'">'+p.img.map((k,n)=>
+      h += '<div class="pimgs'+(p.img.length>1?' two':' one')+'">'+p.img.map((k,n)=>
         '<button data-full="'+k+'"'+(odd&&n===0?' class="wide"':'')+'><img src="'+IMG[k]+'" alt="'+(p.title||'')+'" loading="lazy"></button>').join('')+'</div>';
     }
     if(p.body) h += p.body.map(t=>'<p>'+t+'</p>').join('');
