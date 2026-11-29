@@ -128,6 +128,23 @@ body:not(.light) .row .yr{color:var(--grey)}
 .row .d{font-weight:400;color:#6c6c70;display:block;margin-top:3px;max-width:70ch}
 
 .contact{padding:66px var(--pad) 40px}
+.dump{padding:66px var(--pad) 30px}
+.dump h1{font-size:clamp(25px,4.4vw,56px);font-weight:800;letter-spacing:-.042em;line-height:1.1}
+.dump .intro{max-width:62ch;margin:16px 0 36px;font-size:clamp(16px,1.5vw,19px);line-height:1.5;font-weight:400;color:#c9c9cc}
+.post{display:grid;grid-template-columns:104px minmax(0,760px);gap:18px;padding:22px 0 30px;border-top:1px solid var(--line)}
+.pmeta{display:flex;flex-direction:column;gap:6px;padding-top:4px;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+.pmeta .tags{font-size:11px;text-transform:uppercase;letter-spacing:.05em;line-height:1.5}
+.post h2{font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:14px}
+.pimgs{display:grid;gap:2px;margin-bottom:16px;align-items:start}
+.pimgs.two{grid-template-columns:1fr 1fr}
+.pimgs .wide{grid-column:1/-1}
+.pimgs button{border:0;padding:0;background:none;cursor:pointer;display:block}
+.pimgs img{height:auto;object-fit:contain}
+.post p{font-size:clamp(16px,1.45vw,18.5px);line-height:1.55;font-weight:400;max-width:62ch}
+.post p+p{margin-top:12px}
+.plink{display:inline-block;margin-top:14px;font-size:13px;border-bottom:1px solid var(--line);transition:color .16s,border-color .16s}
+.plink:hover{color:var(--neon);border-color:var(--neon)}
+.dump .none{border-top:1px solid var(--line);padding-top:18px;color:var(--grey);font-size:14px}
 .lede{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);margin-bottom:24px}
 .mega{display:block;font-size:clamp(29px,6.8vw,88px);font-weight:800;letter-spacing:-.048em;line-height:1.04;word-break:break-word}
 a.mega{transition:color .18s}
@@ -162,6 +179,8 @@ footer .mid{color:var(--grey);font-weight:500}
   .portrait{max-width:320px}
   nav a{font-size:12.5px}
   .row{grid-template-columns:1fr;gap:4px}
+  .post{grid-template-columns:1fr;gap:8px}
+  .pmeta{flex-direction:row;gap:14px}
 }
 </style>
 
@@ -170,6 +189,7 @@ footer .mid{color:var(--grey);font-weight:500}
 <nav>
   <a href="#/info" data-nav="info">Info</a>
   <a href="#/projects" data-nav="projects">Projects</a>
+  <a href="#/brain-dump" data-nav="brain-dump">Brain Dump</a>
   <a href="#/contact" data-nav="contact">Contact</a>
 </nav>
 
@@ -180,7 +200,7 @@ footer .mid{color:var(--grey);font-weight:500}
 <div id="lb"><button class="x" aria-label="Close">&times;</button><img alt=""></div>
 
 <script>
-const IMG = {"casa-01": "assets/casa-01.jpg", "casa-02": "assets/casa-02.jpg", "casa-03": "assets/casa-03.jpg", "casa-04": "assets/casa-04.jpg", "casa-05": "assets/casa-05.jpg", "casa-06": "assets/casa-06.jpg", "fly-01": "assets/fly-01.jpg", "fly-02": "assets/fly-02.jpg", "fly-03": "assets/fly-03.jpg", "fly-04": "assets/fly-04.jpg", "fly-05": "assets/fly-05.jpg", "fly-06": "assets/fly-06.jpg", "fly-07": "assets/fly-07.jpg", "fly-08": "assets/fly-08.jpg", "fly-09": "assets/fly-09.jpg", "fly-10": "assets/fly-10.jpg", "fly-11": "assets/fly-11.jpg", "fly-12": "assets/fly-12.jpg", "fly-13": "assets/fly-13.jpg", "fly-14": "assets/fly-14.jpg", "fly-15": "assets/fly-15.jpg", "fly-16": "assets/fly-16.jpg", "fly-17": "assets/fly-17.jpg", "fly-18": "assets/fly-18.jpg", "fly-19": "assets/fly-19.jpg", "portrait": "assets/portrait.jpg", "rockridge-brochure": "assets/rockridge-brochure.jpg", "rockridge-floorplan": "assets/rockridge-floorplan.jpg", "rockridge-logo": "assets/rockridge-logo.jpg", "rockridge-siteplan": "assets/rockridge-siteplan.jpg", "texture-01": "assets/texture-01.jpg", "texture-02": "assets/texture-02.jpg", "texture-03": "assets/texture-03.jpg", "texture-04": "assets/texture-04.jpg", "texture-05": "assets/texture-05.jpg", "texture-06": "assets/texture-06.jpg"};
+const IMG = {"blog-tr-01": "assets/blog-tr-01.jpg", "blog-tr-02": "assets/blog-tr-02.jpg", "blog-tr-03": "assets/blog-tr-03.jpg", "blog-tr-04": "assets/blog-tr-04.jpg", "blog-tr-05": "assets/blog-tr-05.jpg", "blog-tr-06": "assets/blog-tr-06.jpg", "blog-tr-07": "assets/blog-tr-07.jpg", "blog-tr-08": "assets/blog-tr-08.jpg", "blog-tr-09": "assets/blog-tr-09.jpg", "blog-tr-10": "assets/blog-tr-10.jpg", "blog-tr-11": "assets/blog-tr-11.jpg", "casa-01": "assets/casa-01.jpg", "casa-02": "assets/casa-02.jpg", "casa-03": "assets/casa-03.jpg", "casa-04": "assets/casa-04.jpg", "casa-05": "assets/casa-05.jpg", "casa-06": "assets/casa-06.jpg", "fly-01": "assets/fly-01.jpg", "fly-02": "assets/fly-02.jpg", "fly-03": "assets/fly-03.jpg", "fly-04": "assets/fly-04.jpg", "fly-05": "assets/fly-05.jpg", "fly-06": "assets/fly-06.jpg", "fly-07": "assets/fly-07.jpg", "fly-08": "assets/fly-08.jpg", "fly-09": "assets/fly-09.jpg", "fly-10": "assets/fly-10.jpg", "fly-11": "assets/fly-11.jpg", "fly-12": "assets/fly-12.jpg", "fly-13": "assets/fly-13.jpg", "fly-14": "assets/fly-14.jpg", "fly-15": "assets/fly-15.jpg", "fly-16": "assets/fly-16.jpg", "fly-17": "assets/fly-17.jpg", "fly-18": "assets/fly-18.jpg", "fly-19": "assets/fly-19.jpg", "portrait": "assets/portrait.jpg", "rockridge-brochure": "assets/rockridge-brochure.jpg", "rockridge-floorplan": "assets/rockridge-floorplan.jpg", "rockridge-logo": "assets/rockridge-logo.jpg", "rockridge-siteplan": "assets/rockridge-siteplan.jpg", "texture-01": "assets/texture-01.jpg", "texture-02": "assets/texture-02.jpg", "texture-03": "assets/texture-03.jpg", "texture-04": "assets/texture-04.jpg", "texture-05": "assets/texture-05.jpg", "texture-06": "assets/texture-06.jpg"};
 
 const PROJECTS = {
   texture: {
@@ -360,6 +380,36 @@ function infoPage(){
   '<div class="sect">Tools</div><div class="rows"><div class="row"><span class="yr">Software</span><span>Adobe Creative Suite &middot; Figma &middot; Slack</span></div></div>';
 }
 
+// Brain Dump posts, newest first. Each post:
+// {date:'MM.DD.YY', title:'optional', tags:['music','drawing'], body:['paragraph', ...],
+//  img:['blog-name', ...] (keys of images in assets/), link:{url:'https://...', label:'Listen'}}
+const BRAIN_DUMP = [
+  {date:'11.28.26', title:'Total Recall Set Design', tags:['set design','film'],
+   img:['blog-tr-01','blog-tr-02','blog-tr-03','blog-tr-04','blog-tr-05','blog-tr-06',
+        'blog-tr-07','blog-tr-08','blog-tr-09','blog-tr-10','blog-tr-11'],
+   body:['Stills from <i>Total Recall</i> (1990), dir. Paul Verhoeven. Production design by William Sandell.']}
+];
+
+function brainDumpPage(){
+  let h = '<div class="dump"><h1>Brain Dump</h1>'+
+    '<div class="intro">welcome to j.park&rsquo;s mental dumpster; a catch all for seemingly unrelated-but-related art/design/inspiration/drawings/photos/music/ideas...</div>';
+  if(!BRAIN_DUMP.length) return h+'<div class="none">Nothing here yet.</div></div>';
+  BRAIN_DUMP.forEach(p=>{
+    h += '<article class="post"><div class="pmeta"><span>'+p.date+'</span>'+
+      (p.tags&&p.tags.length?'<span class="tags">'+p.tags.join(' &middot; ')+'</span>':'')+'</div><div>';
+    if(p.title) h += '<h2>'+p.title+'</h2>';
+    if(p.img&&p.img.length){
+      const odd = p.img.length>1 && p.img.length%2===1;
+      h += '<div class="pimgs'+(p.img.length>1?' two':'')+'">'+p.img.map((k,n)=>
+        '<button data-full="'+k+'"'+(odd&&n===0?' class="wide"':'')+'><img src="'+IMG[k]+'" alt="'+(p.title||'')+'" loading="lazy"></button>').join('')+'</div>';
+    }
+    if(p.body) h += p.body.map(t=>'<p>'+t+'</p>').join('');
+    if(p.link) h += '<a class="plink" href="'+p.link.url+'" target="_blank" rel="noopener">'+(p.link.label||'Link')+' &#8599;</a>';
+    h += '</div></article>';
+  });
+  return h+'</div>';
+}
+
 function contactPage(){
   return '<div class="contact"><div class="lede">Available for creative direction, spatial design, and installation work</div>'+
   '<div class="mega">Detroit, MI</div></div>';
@@ -372,6 +422,7 @@ function render(){
   document.body.classList.toggle('light', tab==='info');
   if(tab==='projects')     app.innerHTML = parts[1] ? projectPage(parts[1]) : projectsIndex();
   else if(tab==='contact') app.innerHTML = contactPage();
+  else if(tab==='brain-dump') app.innerHTML = brainDumpPage();
   else                     app.innerHTML = infoPage();
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===tab));
   window.scrollTo(0,0);
